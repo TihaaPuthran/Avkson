@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* AVKSON Pharma Blue Theme - Clean & Professional */
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Primary - AVKSON Blue */
+    --primary: 230 69% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Light blue background */
+    --secondary: 214 100% 97%;
+    --secondary-foreground: 230 69% 40%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    /* Accent - Lighter blue */
+    --accent: 214 100% 97%;
+    --accent-foreground: 230 69% 40%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 230 69% 40%;
+
+    --radius: 0.5rem;
+
+    /* Pharma-specific tokens */
+    --pharma-blue: 230 69% 40%;
+    --pharma-blue-light: 214 100% 97%;
+    --pharma-blue-dark: 230 69% 30%;
+    --pharma-trust: 230 69% 35%;
+    --pharma-gradient: linear-gradient(135deg, hsl(230 69% 40%) 0%, hsl(210 80% 50%) 100%);
+    --pharma-gradient-light: linear-gradient(180deg, hsl(214 100% 97%) 0%, hsl(0 0% 100%) 100%);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5% 26%;
+    --sidebar-primary: 230 69% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 214 100% 97%;
+    --sidebar-accent-foreground: 230 69% 40%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 230 69% 40%;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 214 80% 55%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 214 80% 55%;
+
+    --pharma-blue: 214 80% 55%;
+    --pharma-blue-light: 217 33% 17%;
+    --pharma-blue-dark: 214 80% 45%;
+    --pharma-trust: 214 80% 50%;
+    --pharma-gradient: linear-gradient(135deg, hsl(214 80% 55%) 0%, hsl(210 80% 60%) 100%);
+    --pharma-gradient-light: linear-gradient(180deg, hsl(217 33% 17%) 0%, hsl(222 47% 8%) 100%);
+
+    --sidebar-background: 222 47% 6%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 214 80% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217 33% 17%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 33% 17%;
+    --sidebar-ring: 214 80% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
