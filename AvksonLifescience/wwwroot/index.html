@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AVKSON Lifescience | Pharmaceutical Coating Systems & Excipients</title>
+    <base href="/" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link href="css/app.css" rel="stylesheet" />
+    <link href="AvksonLifescience.styles.css" rel="stylesheet" />
+</head>
+<body>
+    <div id="app">
+        <div class="loading">Loading...</div>
+    </div>
+
+    <div id="blazor-error-ui">
+        An unhandled error has occurred.
+        <a href="" class="reload">Reload</a>
+        <a class="dismiss">🗙</a>
+    </div>
+    
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        // Temporary solution - sends email via mailto (opens email client)
+        window.sendEmail = function(name, email, phone, message) {
+            console.log("Form data:", {name, email, phone, message});
+            
+            // Create email body
+            var subject = encodeURIComponent("New Enquiry from " + name);
+            var body = encodeURIComponent(
+                "Name: " + name + "\n" +
+                "Email: " + email + "\n" +
+                "Phone: " + phone + "\n\n" +
+                "Message:\n" + message
+            );
+            
+            // Send to both emails
+            var mailtoLink = "mailto:avksonlifescience@gmail.com,plantavksonlifescience@gmail.com?subject=" + subject + "&body=" + body;
+            window.location.href = mailtoLink;
+            
+            return Promise.resolve();
+        };
+    </script>
+    
+    <script src="_framework/blazor.webassembly.js"></script>
+</body>
+</html>

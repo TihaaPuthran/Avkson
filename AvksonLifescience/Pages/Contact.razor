@@ -1,0 +1,120 @@
+@page "/contact"
+@using System.ComponentModel.DataAnnotations
+@inject IJSRuntime JS
+
+<PageTitle>Contact Us - AVKSON Lifescience</PageTitle>
+
+<div class="page-header">
+    <div class="container">
+        <h1>Contact Us</h1>
+    </div>
+</div>
+
+<div class="content-section">
+    <div class="container">
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h2>Get In Touch</h2>
+                <p><strong>Address:</strong><br/>Kh. No.-1100, Salempur Rajputana Industrial Area,<br/>Roorkee-247667, Distt.- Haridwar, Uttarakhand, India</p>
+                <p><strong>Phone:</strong><br/>+91 8126090031<br/>+91 7417518497</p>
+                <p><strong>Email:</strong><br/>avksonlifescience@gmail.com</p>
+            </div>
+            
+            <div class="contact-form">
+                <h2>Send Message</h2>
+                <EditForm Model="@contactForm" OnValidSubmit="@HandleSubmit">
+                    <DataAnnotationsValidator />
+                    <div class="form-group">
+                        <label>Name: *</label>
+                        <InputText @bind-Value="contactForm.Name" class="form-control" />
+                        <ValidationMessage For="@(() => contactForm.Name)" />
+                    </div>
+                    <div class="form-group">
+                        <label>Email: *</label>
+                        <InputText @bind-Value="contactForm.Email" class="form-control" type="email" />
+                        <ValidationMessage For="@(() => contactForm.Email)" />
+                    </div>
+                    <div class="form-group">
+                        <label>Phone:</label>
+                        <InputText @bind-Value="contactForm.Phone" class="form-control" />
+                    </div>
+                    <div class="form-group">
+                        <label>Message: *</label>
+                        <InputTextArea @bind-Value="contactForm.Message" class="form-control" rows="5" />
+                        <ValidationMessage For="@(() => contactForm.Message)" />
+                    </div>
+                    <button type="submit" class="btn-primary" disabled="@isSubmitting">
+                        @if (isSubmitting)
+                        {
+                            <span>Sending...</span>
+                        }
+                        else
+                        {
+                            <span>Send Enquiry</span>
+                        }
+                    </button>
+                </EditForm>
+                
+                @if (!string.IsNullOrEmpty(statusMessage))
+                {
+                    <p class="@statusClass">@statusMessage</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private ContactFormModel contactForm = new();
+    private bool isSubmitting = false;
+    private string statusMessage = string.Empty;
+    private string statusClass = string.Empty;
+
+    private async Task HandleSubmit()
+    {
+        isSubmitting = true;
+        statusMessage = string.Empty;
+        
+        try
+        {
+            // Call EmailJS via JavaScript
+            await JS.InvokeVoidAsync("sendEmail", 
+                contactForm.Name, 
+                contactForm.Email, 
+                contactForm.Phone ?? "",
+                contactForm.Message);
+            
+            await Task.Delay(1000); // Wait for EmailJS
+            
+            statusMessage = "✓ Enquiry sent successfully! We'll get back to you soon.";
+            statusClass = "success-message";
+            contactForm = new(); // Reset form
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error: {ex.Message}");
+            statusMessage = "✗ Failed to send enquiry. Please try again or email us directly.";
+            statusClass = "error-message";
+        }
+        finally
+        {
+            isSubmitting = false;
+        }
+    }
+
+    public class ContactFormModel
+    {
+        [Required(ErrorMessage = "Name is required")]
+        public string Name { get; set; } = string.Empty;
+        
+        [Required(ErrorMessage = "Email is required")]
+        [EmailAddress(ErrorMessage = "Invalid email address")]
+        public string Email { get; set; } = string.Empty;
+        
+        public string Phone { get; set; } = string.Empty;
+        
+        [Required(ErrorMessage = "Message is required")]
+        [MinLength(10, ErrorMessage = "Message must be at least 10 characters")]
+        public string Message { get; set; } = string.Empty;
+    }
+}
